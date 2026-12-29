@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#30241f">
+
+    <title>Querida mamá | Año Nuevo 2027</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- CANVAS DE FUEGOS ARTIFICIALES -->
+    <canvas id="fuegos"></canvas>
+
+    <!-- PORTADA -->
+    <main id="inicio" class="portada">
+
+        <div class="marco"></div>
+
+        <div class="esquina esquina-superior-izquierda">❧</div>
+        <div class="esquina esquina-superior-derecha">❧</div>
+        <div class="esquina esquina-inferior-izquierda">❧</div>
+        <div class="esquina esquina-inferior-derecha">❧</div>
+
+        <div class="decoracion decoracion-izquierda">❀</div>
+        <div class="decoracion decoracion-derecha">✿</div>
+
+        <div class="contenido-portada">
+
+            <div class="corazon-superior">♡</div>
+
+            <p class="etiqueta">
+                UN NUEVO AÑO, UN AMOR INFINITO
+            </p>
+
+            <h1>
+                <span class="feliz">¡Feliz</span>
+                <span class="ano">Año Nuevo</span>
+                <span class="numero">2027</span>
+            </h1>
+
+            <div class="separador">
+                <span>✧</span>
+                <span>──── ♡ ────</span>
+                <span>✧</span>
+            </div>
+
+            <h2>Querida mamá</h2>
+
+            <p class="mensaje-portada">
+                Que este nuevo año te regale tanta felicidad
+                como la que tú has entregado a mi vida.
+            </p>
+
+            <button id="btnAbrir" class="boton-abrir">
+                Leer mi carta
+                <span>♡</span>
+            </button>
+
+            <div class="firma">
+                <span>Con todo mi amor,</span>
+                <strong>Nicole ♡</strong>
+            </div>
+
+            <div class="adorno-final">✧ ❀ ✧</div>
+
+        </div>
+    </main>
+
+
+    <!-- CARTA INTERIOR -->
+    <section id="carta" class="carta oculto">
+
+        <div class="marco"></div>
+
+        <div class="contenido-carta">
+
+            <div class="flor-interior">❀</div>
+
+            <p class="etiqueta">
+                UNA CARTA ESCRITA DESDE EL CORAZÓN
+            </p>
+
+            <h2>Querida mamá</h2>
+
+            <div class="separador">
+                ✧ ───── ♡ ───── ✧
+            </div>
+
+            <p>
+                En este nuevo año quiero desearte de todo corazón
+                que el 2027 sea un año maravilloso para ti, lleno
+                de salud, amor, alegría, tranquilidad y muchas bendiciones.
+            </p>
+
+            <p>
+                Quiero que sepas lo inmensamente importante que eres
+                para mí. A veces siento que no existen palabras
+                suficientes para expresar todo el amor que te tengo
+                y lo agradecida que estoy por tenerte en mi vida.
+                Me siento una hija bendecida por tenerte como mamá,
+                y le doy gracias a la vida por ese regalo tan hermoso.
+            </p>
+
+            <p>
+                Deseo que este año te traiga muchísimas razones para
+                sonreír, que todos tus días estén llenos de cosas
+                bonitas y que nunca te falten motivos para ser feliz.
+            </p>
+
+            <p>
+                Y si hay algo que deseo por sobre todas las cosas,
+                es que sigamos juntas, compartiendo muchos años más,
+                creando recuerdos, riendo, abrazándonos y
+                acompañándonos en cada etapa de la vida.
+            </p>
+
+            <h3>
+                Que la vida nos permita estar juntas siempre.
+            </h3>
+
+            <h4>¡Te amo muchísimo, mamá!</h4>
+
+            <div class="firma-final">
+                <span>Con todo mi amor,</span>
+                <strong>Nicole ♡</strong>
+            </div>
+
+            <button id="btnVolver" class="boton-volver">
+                Volver a la portada
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- MÚSICA -->
+    <audio id="musica" loop preload="auto">
+        <source src="audio/melodia.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="controlMusica" class="control-musica"
+        aria-label="Reproducir música">
+        ♫
+    </button>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

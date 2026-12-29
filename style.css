@@ -1,0 +1,544 @@
+
+/* =====================================
+   1. PALETA DE COLORES
+===================================== */
+
+:root {
+    --fondo: #30241f;
+    --fondo-profundo: #211713;
+    --fondo-claro: #44332a;
+
+    --dorado: #d8b979;
+    --dorado-claro: #f1dfb8;
+    --champagne: #f5ead6;
+    --texto: #eee2d0;
+}
+
+/* =====================================
+   2. CONFIGURACIÓN GENERAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--fondo);
+    color: var(--champagne);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+}
+
+/* =====================================
+   3. FONDO GENERAL
+===================================== */
+
+.portada,
+.carta {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 65px 25px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #594438 0%,
+            #392a23 48%,
+            #211713 100%
+        );
+}
+
+/* =====================================
+   4. FUEGOS ARTIFICIALES
+===================================== */
+
+#fuegos {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* =====================================
+   5. MARCO DORADO
+===================================== */
+
+.marco {
+    position: absolute;
+    inset: 18px;
+
+    border: 1px solid rgba(216, 185, 121, .55);
+    outline: 1px solid rgba(216, 185, 121, .18);
+    outline-offset: 6px;
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+.esquina {
+    position: absolute;
+    z-index: 3;
+
+    color: var(--dorado);
+    font-size: 3rem;
+    line-height: 1;
+
+    opacity: .8;
+}
+
+.esquina-superior-izquierda {
+    top: 23px;
+    left: 28px;
+}
+
+.esquina-superior-derecha {
+    top: 23px;
+    right: 28px;
+    transform: scaleX(-1);
+}
+
+.esquina-inferior-izquierda {
+    bottom: 23px;
+    left: 28px;
+    transform: scaleY(-1);
+}
+
+.esquina-inferior-derecha {
+    bottom: 23px;
+    right: 28px;
+    transform: rotate(180deg);
+}
+
+/* =====================================
+   6. DECORACIONES FLORALES
+===================================== */
+
+.decoracion {
+    position: absolute;
+    z-index: 2;
+
+    color: var(--dorado);
+    opacity: .17;
+
+    font-size: clamp(8rem, 17vw, 15rem);
+
+    pointer-events: none;
+}
+
+.decoracion-izquierda {
+    left: 3%;
+    bottom: 10%;
+    transform: rotate(-25deg);
+}
+
+.decoracion-derecha {
+    right: 3%;
+    top: 10%;
+    transform: rotate(25deg);
+}
+
+/* =====================================
+   7. CONTENIDO DE PORTADA
+===================================== */
+
+.contenido-portada {
+    position: relative;
+    z-index: 4;
+
+    width: 100%;
+    max-width: 800px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+    gap: 22px;
+
+    animation: aparecer 1.5s ease;
+}
+
+.corazon-superior {
+    color: var(--dorado);
+    font-size: 2.7rem;
+
+    animation: latido 3s infinite;
+}
+
+.etiqueta {
+    font-family: 'Montserrat', sans-serif;
+    font-size: .72rem;
+    font-weight: 400;
+
+    letter-spacing: 4px;
+    color: var(--dorado);
+}
+
+/* =====================================
+   8. TÍTULO PRINCIPAL
+===================================== */
+
+.contenido-portada h1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    line-height: 1.1;
+}
+
+.feliz {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(4rem, 8vw, 6rem);
+    font-weight: 400;
+
+    color: var(--champagne);
+}
+
+.ano {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 5rem);
+    font-weight: 500;
+
+    color: var(--dorado-claro);
+}
+
+.numero {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(5rem, 10vw, 7rem);
+    font-weight: 700;
+
+    letter-spacing: 6px;
+    color: var(--dorado);
+}
+
+/* =====================================
+   9. SEPARADORES Y TÍTULOS
+===================================== */
+
+.separador {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--dorado);
+    font-size: 1.2rem;
+}
+
+.contenido-portada h2,
+.contenido-carta h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3rem, 7vw, 4.5rem);
+    font-weight: 400;
+
+    color: var(--champagne);
+}
+
+/* =====================================
+   10. MENSAJE DE PORTADA
+===================================== */
+
+.mensaje-portada {
+    max-width: 580px;
+
+    font-size: 1.45rem;
+    line-height: 1.6;
+
+    color: var(--texto);
+}
+
+/* =====================================
+   11. BOTÓN ABRIR
+===================================== */
+
+.boton-abrir {
+    padding: 17px 38px;
+
+    border: 1px solid var(--dorado-claro);
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #f5e7c8,
+        #d8b979,
+        #f1dfb8
+    );
+
+    color: #39291f;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: .35s ease;
+}
+
+.boton-abrir span {
+    margin-left: 8px;
+}
+
+.boton-abrir:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px rgba(216,185,121,.4);
+}
+
+/* =====================================
+   12. FIRMA
+===================================== */
+
+.firma,
+.firma-final {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.firma span,
+.firma-final span {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--champagne);
+}
+
+.firma strong,
+.firma-final strong {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--dorado);
+}
+
+.adorno-final {
+    color: var(--dorado);
+    font-size: 1.5rem;
+}
+
+/* =====================================
+   13. CARTA INTERIOR
+===================================== */
+
+.carta {
+    background:
+        radial-gradient(
+            ellipse at center,
+            #594438 0%,
+            #392a23 50%,
+            #211713 100%
+        );
+}
+
+.contenido-carta {
+    position: relative;
+    z-index: 4;
+
+    width: 100%;
+    max-width: 850px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+    gap: 22px;
+
+    animation: aparecer 1.2s ease;
+}
+
+.flor-interior {
+    color: var(--dorado);
+    font-size: 3rem;
+}
+
+.contenido-carta > p:not(.etiqueta) {
+    width: 100%;
+    max-width: 780px;
+
+    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+    line-height: 1.7;
+
+    color: var(--texto);
+}
+
+.contenido-carta h3 {
+    margin-top: 12px;
+
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.5rem, 5vw, 3.7rem);
+    font-weight: 400;
+
+    color: var(--dorado-claro);
+}
+
+.contenido-carta h4 {
+    font-size: 1.5rem;
+    font-weight: 600;
+
+    color: var(--champagne);
+}
+
+.firma-final {
+    margin-top: 10px;
+}
+
+/* =====================================
+   14. BOTÓN VOLVER
+===================================== */
+
+.boton-volver {
+    margin-top: 10px;
+    padding: 13px 30px;
+
+    border: 1px solid var(--dorado);
+    border-radius: 40px;
+
+    background: transparent;
+    color: var(--champagne);
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: .85rem;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+.boton-volver:hover {
+    background: var(--dorado);
+    color: var(--fondo-profundo);
+}
+
+/* =====================================
+   15. CONTROL DE MÚSICA
+===================================== */
+
+.control-musica {
+    position: fixed;
+    z-index: 10;
+
+    right: 25px;
+    bottom: 25px;
+
+    width: 50px;
+    height: 50px;
+
+    border: 1px solid var(--dorado);
+    border-radius: 50%;
+
+    background: rgba(33,23,19,.9);
+    color: var(--dorado);
+
+    font-size: 1.4rem;
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.control-musica:hover {
+    background: var(--dorado);
+    color: var(--fondo-profundo);
+}
+
+/* =====================================
+   16. OCULTAR ELEMENTOS
+===================================== */
+
+.oculto {
+    display: none !important;
+}
+
+/* =====================================
+   17. ANIMACIONES
+===================================== */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes latido {
+    0%, 100% {
+        transform: scale(1);
+        opacity: .7;
+    }
+
+    50% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+/* =====================================
+   18. CELULARES
+===================================== */
+
+@media (max-width: 600px) {
+
+    .portada,
+    .carta {
+        padding: 65px 25px;
+    }
+
+    .marco {
+        inset: 12px;
+    }
+
+    .esquina {
+        font-size: 2rem;
+    }
+
+    .contenido-portada,
+    .contenido-carta {
+        gap: 17px;
+    }
+
+    .etiqueta {
+        font-size: .62rem;
+        letter-spacing: 2px;
+    }
+
+    .mensaje-portada {
+        font-size: 1.25rem;
+    }
+
+    .contenido-carta > p:not(.etiqueta) {
+        font-size: 1.2rem;
+        line-height: 1.6;
+    }
+
+    .decoracion {
+        font-size: 7rem;
+        opacity: .1;
+    }
+
+    .control-musica {
+        right: 15px;
+        bottom: 15px;
+        width: 44px;
+        height: 44px;
+    }
+}
